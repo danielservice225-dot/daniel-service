@@ -316,7 +316,7 @@ launchTerminal.addEventListener("click", () => {
   terminalInput.focus();
 });
 const linuxCommands = {
-  help: () => "Commandes disponibles :\n  help       afficher cette aide\n  ls         lister les fichiers\n  pwd        afficher le dossier courant\n  whoami     afficher l'utilisateur\n  uname -a   informations système\n  date       date et heure\n  hostname   nom de la machine\n  uptime     durée de fonctionnement (simulation)\n  free -h    mémoire (simulation)\n  df -h      espace disque (simulation)\n  ip a       interfaces réseau (simulation)\n  clear      effacer le terminal\n  echo TEXTE afficher un texte",
+  help: () => "LINUX LAB — commandes : ls, ls -la, pwd, cd, tree, touch, mkdir, cat, less, head, tail, nano, cp, mv, find, grep, wc, file, stat, whoami, id, hostname, uname -a, hostnamectl, date, cal, uptime, history, man, env, which, lscpu, lsblk, lsusb, lspci, free -h, df -h, du -sh, mount, sensors, ps, ps aux, top, kill, ip a, ip route, ping, ss -tuln, curl, wget, nmcli, traceroute, nslookup, apt update, apt search, sudo apt install, sudo apt remove, git --version, python3 --version, node --version, gcc --version, php --version, clear, echo, exit.\nAstuce : essaie « man ls », « ls -la » ou « df -h ».\n  help       afficher cette aide\n  ls         lister les fichiers\n  pwd        afficher le dossier courant\n  whoami     afficher l'utilisateur\n  uname -a   informations système\n  date       date et heure\n  hostname   nom de la machine\n  uptime     durée de fonctionnement (simulation)\n  free -h    mémoire (simulation)\n  df -h      espace disque (simulation)\n  ip a       interfaces réseau (simulation)\n  clear      effacer le terminal\n  echo TEXTE afficher un texte",
   ls: () => "Bureau  Documents  Téléchargements  Images  Projets",
   pwd: () => "/home/daniel",
   whoami: () => "daniel",
@@ -327,6 +327,40 @@ const linuxCommands = {
   "df -h": () => "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       220G   84G  125G  41% /",
   "ip a": () => "1: lo: <LOOPBACK,UP> mtu 65536\n2: eth0: <BROADCAST,MULTICAST,UP> demo0",
   "date": () => new Date().toLocaleString("fr-FR")
+  "ls -la": () => "drwxr-xr-x daniel daniel . .. Bureau Documents Téléchargements Images Projets\n-rw-r--r-- daniel daniel .bashrc .profile",
+  id: () => "uid=1000(daniel) gid=1000(daniel) groupes=1000(daniel),27(sudo), adm, cdrom",
+  hostnamectl: () => "Static hostname: daniel-atelier\nOperating System: Ubuntu 24.04 LTS (démo)\nKernel: Linux 6.8.0-demo\nArchitecture: x86-64",
+  "ip route": () => "default via 192.168.1.1 dev enp0s3\n192.168.1.0/24 dev enp0s3",
+  "hostname -I": () => "192.168.1.24",
+  "ss -tuln": () => "Netid State Local Address:Port\ntcp LISTEN 0.0.0.0:22\ntcp LISTEN 127.0.0.1:631",
+  "ps aux": () => "USER PID %CPU %MEM COMMAND\nroot 1 0.0 0.1 /sbin/init\ndaniel 812 0.0 0.1 bash",
+  lscpu: () => "Architecture: x86_64\nCPU(s): 8\nThread(s) per core: 2\nModel name: Processeur de démonstration",
+  lsblk: () => "NAME SIZE TYPE MOUNTPOINTS\nsda 465.8G disk\n└─sda1 465G part /",
+  lsusb: () => "Bus 001 Device 001: Linux Foundation Root Hub (démo)",
+  lspci: () => "00:02.0 VGA compatible controller: Graphics Adapter (démo)",
+  mount: () => "/dev/sda1 on / type ext4 (rw,relatime)\nproc on /proc type proc (rw)",
+  sensors: () => "CPU: +42.0°C (valeur fictive)\nAucune sonde matérielle réellement interrogée.",
+  cal: () => new Date().toLocaleDateString("fr-FR", {month:"long",year:"numeric"}),
+  "git --version": () => "git version 2.43.0 (démo)",
+  "python3 --version": () => "Python 3.12.3 (démo)",
+  "node --version": () => "v22.0.0 (démo)",
+  "gcc --version": () => "gcc (Ubuntu demo) 13.2.0",
+  "php --version": () => "PHP 8.3.0 (CLI) (démo)",
+  "cat /etc/os-release": () => "PRETTY_NAME=Ubuntu 24.04 LTS (démo)\nID=ubuntu\nVERSION_ID=24.04",
+  "cat /etc/hostname": () => "daniel-atelier",
+  "cat /etc/hosts": () => "127.0.0.1 localhost\n127.0.1.1 daniel-atelier",
+  "man ls": () => "LS(1) — afficher le contenu d’un répertoire\nUsage : ls [OPTION]... [FICHIER]...\n-l format détaillé · -a fichiers cachés · -h tailles lisibles",
+  "man pwd": () => "PWD(1) — afficher le répertoire courant. Usage : pwd",
+  "man cd": () => "CD — changer de répertoire. Usage : cd [répertoire] · cd .. pour remonter.",
+  "man mkdir": () => "MKDIR(1) — créer un répertoire. Usage : mkdir [OPTION] RÉPERTOIRE",
+  "man grep": () => "GREP(1) — rechercher un motif dans un texte. Usage : grep [OPTION] MOTIF FICHIER",
+  "man apt": () => "APT(8) — gestionnaire de paquets. Exemples : sudo apt update ; sudo apt install paquet",
+  "man ip": () => "IP(8) — afficher/configurer le réseau. Exemples : ip a ; ip route",
+  "apt list --installed": () => "base-files/noble amd64 [installed]\nbash/noble amd64 [installed]\ncoreutils/noble amd64 [installed] (aperçu fictif)",
+  history: () => "1 ls\n2 pwd\n3 uname -a\n4 ip a\n5 df -h",
+  "du -sh": () => "4.2G /home/daniel (valeur de démonstration)",
+  env: () => "USER=daniel\nHOME=/home/daniel\nSHELL=/bin/bash\nLANG=fr_FR.UTF-8",
+  printenv: () => "USER=daniel\nHOME=/home/daniel\nSHELL=/bin/bash\nLANG=fr_FR.UTF-8",
 };
 terminalForm.addEventListener("submit", event => {
   event.preventDefault();
@@ -336,8 +370,17 @@ terminalForm.addEventListener("submit", event => {
   if (command === "clear") { log.textContent = ""; terminalInput.value = ""; return; }
   let output;
   if (command.startsWith("echo ")) output = raw.slice(5);
-  else if (command === "sudo apt update" || command.startsWith("sudo apt install ")) output = "Simulation : sur un vrai Linux, cette commande contacterait les dépôts. Ici, aucun paquet n'est téléchargé ni installé.";
-  else if (/^(rm|sudo rm|mkfs|dd|shutdown|reboot|passwd|userdel|fdisk|parted)(\s|$)/.test(command)) output = "Commande désactivée dans ce terminal de démonstration pour protéger les appareils.";
+  else if (command === "cd" || command === "cd ~") output = "Répertoire courant : /home/daniel";
+  else if (command === "cd ..") output = "Répertoire courant : /home";
+  else if (/^(mkdir|touch|cp|mv) /.test(command)) output = "Simulation : opération reconnue. Aucun fichier réel n’est modifié.";
+  else if (/^(cat|head|tail|less) /.test(command)) output = command.includes("/etc/os-release") ? linuxCommands["cat /etc/os-release"]() : "Aperçu de fichier fictif. Aucun fichier réel n’est lu.";
+  else if (/^(grep|find|wc|file|stat) /.test(command)) output = "Résultat de démonstration : aucune donnée réelle du système n’est consultée.";
+  else if (/^(sudo apt update|sudo apt install |sudo apt remove |apt search )/.test(command)) output = "Simulation APT : commande reconnue. Aucun dépôt contacté et aucun paquet installé.";
+  else if (/^(ping|curl |wget |traceroute |nslookup |nmcli )/.test(command)) output = "Réseau simulé : aucune connexion externe ni requête réseau n’est effectuée.";
+  else if (/^(kill |systemctl )/.test(command)) output = "Gestion de processus simulée : aucun processus ni service réel n’est modifié.";
+  else if (/^(rm|sudo rm|mkfs|dd|shutdown|reboot|passwd|userdel|fdisk|parted|chmod|chown|iptables)(\\s|$)/.test(command)) output = "Commande désactivée dans ce terminal de démonstration pour protéger les appareils.";
+  else if (command.startsWith("which ") || command.startsWith("whereis ")) output = "/usr/bin/" + raw.split(/\\s+/).pop() + " (chemin fictif)";
+  else if (command === "tree") output = "home/\n├── Bureau/\n├── Documents/\n├── Téléchargements/\n└── Projets/";
   else output = linuxCommands[command] ? linuxCommands[command]() : "Commande inconnue : " + raw + "\nTape help pour voir les commandes disponibles.";
   log.textContent += "daniel@atelier:~$ " + raw + "\n" + output + "\n\n";
   log.scrollTop = log.scrollHeight;
