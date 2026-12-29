@@ -158,10 +158,17 @@ html{background:var(--bg)}body{background:transparent}
   .dock .btn{font-size:.72rem}
 }
 
+
+/* Fond Matrix discret */
+#matrix-rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.2;mix-blend-mode:screen}
+body>nav,body>header,body>section,body>footer,body>.dock{position:relative;z-index:1}
+@media(max-width:600px){#matrix-rain{opacity:.14}}
+@media(prefers-reduced-motion:reduce){#matrix-rain{display:none}}
 </style>
 </head>
 <body>
 <div class="poster" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div>
+<canvas id="matrix-rain" aria-hidden="true"></canvas>
 <nav><div class="w">
 <a class="logo" href="#top"><i data-lucide="terminal"></i>DANIEL SERVICE 225</a>
 <div class="links"><a href="#services">Services</a><a href="#tarifs">Grille Tarifaire</a><a href="#engagements">Engagements</a><a href="#contact">Contact</a></div>
@@ -274,6 +281,44 @@ else {
   /* Apparition au défilement */
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("hide"); io.unobserve(e.target); } }));
   document.querySelectorAll(".rv").forEach(n => { n.classList.add("hide"); io.observe(n); });
+}
+/* Animation Matrix : pluie de caractères en arrière-plan */
+const matrixCanvas = document.getElementById("matrix-rain");
+if (matrixCanvas && !calm) {
+  const matrixCtx = matrixCanvas.getContext("2d");
+  const glyphs = "アイウエオカキクケコサシスセソタチツテトナニヌネノ012345789ABCDEFGHIJKLMNOPQRSTUVWXYZ$#<>/";
+  let matrixWidth = 0, matrixHeight = 0, matrixDrops = [], matrixFrame = 0;
+  const matrixFont = () => window.innerWidth < 600 ? 15 : 17;
+  const resizeMatrix = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    matrixWidth = window.innerWidth; matrixHeight = window.innerHeight;
+    matrixCanvas.width = Math.floor(matrixWidth * dpr);
+    matrixCanvas.height = Math.floor(matrixHeight * dpr);
+    matrixCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cols = Math.ceil(matrixWidth / matrixFont());
+    matrixDrops = Array.from({length:cols}, () => Math.random() * -matrixHeight / matrixFont());
+    matrixCtx.font = matrixFont() + "px monospace";
+  };
+  const drawMatrix = () => {
+    matrixCtx.fillStyle = "rgba(3,10,7,0.09)";
+    matrixCtx.fillRect(0, 0, matrixWidth, matrixHeight);
+    matrixCtx.font = matrixFont() + "px monospace";
+    matrixDrops.forEach((y, x) => {
+      const char = glyphs[Math.floor(Math.random() * glyphs.length)];
+      matrixCtx.fillStyle = Math.random() > .975 ? "#d8ffe8" : "#00e676";
+      matrixCtx.fillText(char, x * matrixFont(), y * matrixFont());
+      if (y * matrixFont() > matrixHeight && Math.random() > .975) matrixDrops[x] = 0;
+      else matrixDrops[x] = y + .72;
+    });
+    matrixFrame = requestAnimationFrame(drawMatrix);
+  };
+  resizeMatrix();
+  drawMatrix();
+  window.addEventListener("resize", resizeMatrix, {passive:true});
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) cancelAnimationFrame(matrixFrame);
+    else if (!matrixFrame) drawMatrix();
+  });
 }
 /* Projecteur sous la souris */
 const hero = document.querySelector(".hero");
