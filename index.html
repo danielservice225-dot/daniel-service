@@ -111,7 +111,16 @@ html{background:var(--bg)}body{background:transparent}
   body{font-size:15px;line-height:1.6;overflow-x:hidden}
   .w{width:min(100% - 2rem,70rem)}
   section{padding:3.25rem 0}
-  nav .w{gap:.65rem;padding:.65rem 0}
+  nav .w{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:.65rem;row-gap:.7rem;padding:.7rem 0}
+  .logo{font-size:.78rem;letter-spacing:.01em;min-width:0;white-space:nowrap}
+  nav .btn{min-height:42px;padding:.45rem .7rem;font-size:.8rem;white-space:nowrap}
+  nav .btn svg{width:18px;height:18px}
+  .links{order:initial;grid-column:1/-1;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:0}
+  .links a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:.45rem .35rem;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.025);font-size:.78rem;line-height:1.2;text-align:center;white-space:normal}
+  .links a:hover,.links a:focus-visible{color:var(--fg);border-color:var(--green);background:rgba(0,230,118,.06)}
+  .links::-webkit-scrollbar{display:none}
+  html{scroll-padding-top:10rem}
+
   .logo{font-size:.78rem;letter-spacing:.01em}
   nav .btn{min-height:42px;padding:.45rem .7rem;font-size:.8rem}
   .links{order:3;width:100%;gap:1.15rem;overflow-x:auto;white-space:nowrap;padding:.25rem 0 .4rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
