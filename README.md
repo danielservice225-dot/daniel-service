@@ -1,7 +1,17 @@
-# Daniel Service
+# DANIEL SERVICE 225
 
-Dépôt GitHub personnel pour stocker et partager des fichiers et projets.
+Services informatiques à Abidjan, Côte d'Ivoire : installation de systèmes d'exploitation Windows et Linux, dual-boot, maintenance et dépannage informatique.
 
-## Importer des fichiers
+## Site officiel
 
-Sur GitHub, ouvre le dépôt puis sélectionne **Add file → Upload files**. Choisis tes fichiers et valide avec **Commit changes**.
+https://danielservice225-dot.github.io/daniel-service/
+
+## Contact
+
+- WhatsApp / Téléphone : +225 05 54 06 74 49
+- E-mail : danielservice225@gmail.com
+- Zone desservie : Abidjan, Côte d'Ivoire
+
+## Dépôt
+
+Ce dépôt contient le code source du site vitrine DANIEL SERVICE 225.
