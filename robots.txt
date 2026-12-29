@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danielservice225-dot.github.io/daniel-service/sitemap.xml
