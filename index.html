@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Daniel Service 225 | Installation et maintenance informatique à Abidjan</title>
 <meta name="claude:search" content="Site vitrine de Daniel Service 225, installation de systèmes et maintenance informatique à Port-Bouët, Abidjan. On filtre les tarifs en FCFA et on commande sur WhatsApp. Style sobre avec terminal animé.">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /* Base */
 :root{--bg:#050B08;--alt:#0A140F;--fg:#F8FAFC;--mut:#94A3B8;--blue:#00E676;--green:#00E676;--line:rgba(0,230,118,.2);--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -159,6 +159,10 @@ html{background:var(--bg)}body{background:transparent}
 }
 
 
+/* Typographie italique professionnelle */
+body{font-style:italic}
+h1,h2,h3,.logo,.btn,.links,.card,.row,.slide,.steps,.loc,footer{font-style:italic}
+#log,.bar,.price{font-style:normal}
 /* Fond Matrix discret */
 #matrix-rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.2;mix-blend-mode:screen}
 body>nav,body>header,body>section,body>footer,body>.dock{position:relative;z-index:1}
@@ -286,7 +290,7 @@ else {
 const matrixCanvas = document.getElementById("matrix-rain");
 if (matrixCanvas && !calm) {
   const matrixCtx = matrixCanvas.getContext("2d");
-  const glyphs = "アイウエオカキクケコサシスセソタチツテトナニヌネノ012345789ABCDEFGHIJKLMNOPQRSTUVWXYZ$#<>/";
+  const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+-=<>[]{}()\\/|:;!?";
   let matrixWidth = 0, matrixHeight = 0, matrixDrops = [], matrixFrame = 0;
   const matrixFont = () => window.innerWidth < 600 ? 15 : 17;
   const resizeMatrix = () => {
