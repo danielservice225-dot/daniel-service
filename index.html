@@ -49,7 +49,7 @@ nav .btn span{display:none}
 .bar{display:flex;gap:6px;align-items:center;padding:.7rem 1rem;border-bottom:1px solid var(--line);font:500 .72rem var(--mono);color:var(--mut)}
 .bar i{width:10px;height:10px;border-radius:50%;background:#2a3142}
 .bar span{margin-left:.6rem}
-#log{font:500 .76rem/2 var(--mono);padding:1rem;height:18rem;overflow:hidden;white-space:pre-wrap;color:#cbd5e1}
+#log{font:500 .76rem/1.85 var(--mono);padding:1rem;height:18rem;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#cbd5e1;scrollbar-width:thin} .term-launch{margin:0 1rem 1rem;font:600 .78rem "Space Grotesk",sans-serif} .term-entry{display:flex;align-items:center;gap:.55rem;margin:0 1rem 1rem;padding:.55rem .7rem;border:1px solid rgba(0,230,118,.35);border-radius:8px;background:#06110b} .term-entry[hidden],.term-note[hidden]{display:none} .term-prompt{font:600 .72rem var(--mono);color:var(--green);white-space:nowrap} .term-entry input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#e2e8f0;font:500 .75rem var(--mono)} .term-entry input::placeholder{color:#64748b} .term-entry .btn{min-height:34px;padding:.35rem .55rem} .term-note{margin:-.35rem 1rem 1rem;color:var(--mut);font-size:.68rem} .term-mode{margin-left:auto!important;color:var(--green);font-size:.62rem}
 /* Cartes et tarifs */
 .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
 .card{border:1px solid var(--line);border-radius:12px;padding:1.4rem;background:rgba(255,255,255,.015);transition:border-color .25s,opacity .6s,transform .6s}
@@ -133,7 +133,7 @@ html{background:var(--bg)}body{background:transparent}
   .act{display:grid;grid-template-columns:1fr;gap:.65rem;margin-top:1.35rem}
   .act .btn{width:100%;text-align:center;padding:.7rem .8rem}
   .term{width:100%;max-width:100%;overflow:hidden}
-  #log{height:13rem;padding:.8rem;font-size:.68rem;line-height:1.85;overflow:hidden;overflow-wrap:anywhere}
+  #log{height:13rem;padding:.8rem;font-size:.68rem;line-height:1.85;overflow:auto;overflow-wrap:anywhere} .term-entry{margin:0 .7rem .7rem;gap:.35rem;padding:.5rem} .term-prompt{font-size:.62rem} .term-entry input{font-size:.68rem} .term-launch{margin:0 .7rem .7rem;width:calc(100% - 1.4rem);justify-content:center} .term-note{margin:0 .7rem .7rem}
   .grid,.steps{grid-template-columns:minmax(0,1fr);gap:.75rem}
   .card,.steps li{padding:1.1rem}
   .row{padding:1rem;gap:.55rem}
@@ -200,7 +200,7 @@ h2::before{font-family:var(--mono);font-style:normal}
 <p>Déploiement Windows 10/11, environnements Linux (Ubuntu, Kali, Arch, BlackArch) et dépannage matériel. Intervention rigoureuse, avec sauvegarde préalable de vos données.</p>
 <div class="act"><a class="btn g" data-wa="Bonjour Daniel Service 225, je souhaite prendre rendez-vous."><i data-lucide="message-square"></i>Prendre rendez-vous sur WhatsApp</a><a class="btn" href="#tarifs">Consulter les tarifs</a></div>
 </div>
-<div class="term" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>daniel@atelier: ~</span></div><div id="log"></div></div>
+<div class="term" aria-label="Terminal Linux de démonstration"><div class="bar"><i></i><i></i><i></i><span>daniel@atelier: ~</span><span class="term-mode">LINUX LAB</span></div><div id="log" role="log" aria-live="polite"></div><button class="btn term-launch" id="term-launch" type="button"><i data-lucide="terminal"></i> Ouvrir le terminal interactif</button><form class="term-entry" id="term-entry" hidden><label class="term-prompt" for="term-command">daniel@atelier:~$</label><input id="term-command" name="command" type="text" placeholder="Tape help pour commencer…" autocomplete="off" spellcheck="false" aria-label="Commande Linux de démonstration"><button class="btn g" type="submit" aria-label="Exécuter la commande"><i data-lucide="corner-down-left"></i></button></form><p class="term-note" id="term-note" hidden>Terminal pédagogique simulé · aucune commande réelle exécutée.</p></div>
 </div></header>
 <main>
 <section class="alt" id="services"><div class="w"><h2>Méthode de travail</h2><div class="grid"><article class="card rv"><i data-lucide="hard-drive"></i><h3>Intégrité des données</h3><p>Sauvegarde préalable et partitionnement maîtrisé avant toute installation système.</p></article><article class="card rv"><i data-lucide="cpu"></i><h3>Expertise multi-systèmes</h3><p>Maîtrise avancée des architectures Windows, distributions Linux et serveurs.</p></article><article class="card rv"><i data-lucide="search-check"></i><h3>Diagnostic offert</h3><p>Évaluation technique gratuite de votre machine pour toute intervention validée.</p></article><article class="card rv"><i data-lucide="wrench"></i><h3>Assistance post-installation</h3><p>Vérification complète des pilotes, du réseau et accompagnement après livraison.</p></article></div></div></section>
@@ -282,25 +282,70 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) document.querySelectorAll(".links a").forEach(l => l.hash === "#" + e.target.id ? l.setAttribute("aria-current", "true") : l.removeAttribute("aria-current"));
 }), {rootMargin: "-40% 0px -55% 0px"});
 document.querySelectorAll("section[id]").forEach(x => spy.observe(x));
-/* Terminal */
-const lines = ["$ lsblk","sda    465.8G  disk","$ sudo apt update && sudo apt install kali-linux-core","[OK] Paquets installés","[OK] Sauvegarde vérifiée avant partitionnement","[READY] Système opérationnel"];
+/* Terminal Linux pédagogique : commandes simulées, sans accès au système */
 const log = document.getElementById("log");
-if (calm) log.textContent = lines.join("\n");
+const launchTerminal = document.getElementById("term-launch");
+const terminalForm = document.getElementById("term-entry");
+const terminalInput = document.getElementById("term-command");
+const terminalNote = document.getElementById("term-note");
+const demoLines = ["$ lsblk","sda    465.8G  disk","$ uname -a","Linux daniel-atelier 6.8.0 x86_64 GNU/Linux","[READY] Environnement de démonstration prêt."];
+let terminalInteractive = false;
+if (calm) log.textContent = demoLines.join("\n");
 else {
-  let l = 0, c = 0, done = "";
-  (function write() {
-    const line = lines[l], cmd = line.startsWith("$");
-    c = cmd ? c + 1 : line.length;
-    log.textContent = done + line.slice(0, c) + "_";
-    if (c < line.length) return setTimeout(write, 45);
-    done += line + "\n"; c = 0;
-    if (++l === lines.length) setTimeout(() => { l = 0; done = ""; write(); }, 4000);
-    else setTimeout(write, 600);
+  let lineIndex = 0, charIndex = 0, completed = "";
+  (function typeDemo() {
+    if (terminalInteractive) return;
+    const line = demoLines[lineIndex];
+    charIndex = line.startsWith("$") ? Math.min(charIndex + 1, line.length) : line.length;
+    log.textContent = completed + line.slice(0, charIndex) + "_";
+    if (charIndex < line.length) return setTimeout(typeDemo, 42);
+    completed += line + "\n"; charIndex = 0;
+    if (++lineIndex === demoLines.length) {
+      lineIndex = 0; completed = "";
+      return setTimeout(typeDemo, 3200);
+    }
+    setTimeout(typeDemo, 520);
   })();
-  /* Apparition au défilement */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("hide"); io.unobserve(e.target); } }));
-  document.querySelectorAll(".rv").forEach(n => { n.classList.add("hide"); io.observe(n); });
 }
+launchTerminal.addEventListener("click", () => {
+  terminalInteractive = true;
+  log.textContent = "Bienvenue dans le Linux Lab de Daniel Service 225.\nTape help pour afficher les commandes disponibles.\n\n";
+  launchTerminal.hidden = true;
+  terminalForm.hidden = false;
+  terminalNote.hidden = false;
+  terminalInput.focus();
+});
+const linuxCommands = {
+  help: () => "Commandes disponibles :\n  help       afficher cette aide\n  ls         lister les fichiers\n  pwd        afficher le dossier courant\n  whoami     afficher l'utilisateur\n  uname -a   informations système\n  date       date et heure\n  hostname   nom de la machine\n  uptime     durée de fonctionnement (simulation)\n  free -h    mémoire (simulation)\n  df -h      espace disque (simulation)\n  ip a       interfaces réseau (simulation)\n  clear      effacer le terminal\n  echo TEXTE afficher un texte",
+  ls: () => "Bureau  Documents  Téléchargements  Images  Projets",
+  pwd: () => "/home/daniel",
+  whoami: () => "daniel",
+  "uname -a": () => "Linux daniel-atelier 6.8.0-demo #1 SMP x86_64 GNU/Linux",
+  hostname: () => "daniel-atelier",
+  uptime: () => "up 2 hours, 14 minutes (valeur fictive de démonstration)",
+  "free -h": () => "              total   utilisé   libre\nMem:           15Gi     4.2Gi    8.1Gi\nSwap:         2.0Gi        0B    2.0Gi",
+  "df -h": () => "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       220G   84G  125G  41% /",
+  "ip a": () => "1: lo: <LOOPBACK,UP> mtu 65536\n2: eth0: <BROADCAST,MULTICAST,UP> demo0",
+  "date": () => new Date().toLocaleString("fr-FR")
+};
+terminalForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const raw = terminalInput.value.trim();
+  if (!raw) return;
+  const command = raw.toLowerCase();
+  if (command === "clear") { log.textContent = ""; terminalInput.value = ""; return; }
+  let output;
+  if (command.startsWith("echo ")) output = raw.slice(5);
+  else if (command === "sudo apt update" || command.startsWith("sudo apt install ")) output = "Simulation : sur un vrai Linux, cette commande contacterait les dépôts. Ici, aucun paquet n'est téléchargé ni installé.";
+  else if (/^(rm|sudo rm|mkfs|dd|shutdown|reboot|passwd|userdel|fdisk|parted)(\s|$)/.test(command)) output = "Commande désactivée dans ce terminal de démonstration pour protéger les appareils.";
+  else output = linuxCommands[command] ? linuxCommands[command]() : "Commande inconnue : " + raw + "\nTape help pour voir les commandes disponibles.";
+  log.textContent += "daniel@atelier:~$ " + raw + "\n" + output + "\n\n";
+  log.scrollTop = log.scrollHeight;
+  terminalInput.value = "";
+});
+/* Apparition au défilement */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("hide"); io.unobserve(e.target); } }));
+document.querySelectorAll(".rv").forEach(n => { n.classList.add("hide"); io.observe(n); });
 /* Animation Matrix : pluie de caractères en arrière-plan */
 const matrixCanvas = document.getElementById("matrix-rain");
 if (matrixCanvas && !calm) {
