@@ -210,8 +210,7 @@ h2::before{font-family:var(--mono);font-style:normal}
 :is(button,.btn,.links a){
   position:relative;
   isolation:isolate;
-  border-color:transparent;
-  z-index:0;
+  border:1.5px solid transparent;
 }
 :is(button,.btn,.links a)::before{
   content:"";
@@ -219,14 +218,18 @@ h2::before{font-family:var(--mono);font-style:normal}
   inset:-1.5px;
   padding:1.5px;
   border-radius:inherit;
-  background:linear-gradient(110deg,#00e676,#00c8ff,#8b5cf6,#ff4da6,#00e676,#00e676);
+  background:linear-gradient(110deg,#00e676,#00c8ff,#8b5cf6,#ff4da6,#00e676);
   background-size:300% 300%;
   animation:ds-border-flow 7s linear infinite;
   pointer-events:none;
-  z-index:-1;
+  z-index:0;
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor;
   mask-composite:exclude;
+}
+:is(button,.btn,.links a)>*{
+  position:relative;
+  z-index:1;
 }
 :is(button,.btn,.links a):hover::before,
 :is(button,.btn,.links a):focus-visible::before{
@@ -237,7 +240,7 @@ h2::before{font-family:var(--mono);font-style:normal}
   outline-offset:3px;
 }
 @media(prefers-reduced-motion:reduce){
-  :is(button,.btn,.links a)::before{animation:none;background-position:50% 50%}
+  :is(button,.btn,.links a)::before{animation:none;background-position:50% 50%;filter:none}
 }
 </style>
 <script type="application/ld+json">
